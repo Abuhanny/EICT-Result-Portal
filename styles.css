@@ -1,0 +1,164 @@
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}.bubble {
+  position: absolute;
+  bottom: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08) inset;
+  animation: rise linear infinite;
+  filter: blur(1px);
+}
+
+/* individual bubble settings */
+.bubble:nth-child(1) {
+   left: 6%; 
+   width: 120px; 
+   height: 120px; 
+   animation-duration: 22s;
+   animation-delay: 0s;
+}.bubble:nth-child(2) { 
+  left: 22%; 
+  width: 70px; 
+  height: 70px; 
+  animation-duration: 18s; 
+  animation-delay: 1s; 
+}.bubble:nth-child(3) { 
+  left: 38%; width: 140px; 
+  height: 140px;
+  animation-duration: 28s; 
+  animation-delay: 3s; 
+}.bubble:nth-child(4) { 
+  left: 56%; width: 90px; 
+  height: 90px; 
+  animation-duration: 20s;
+ animation-delay: 0.5s;
+}.bubble:nth-child(5) { 
+  left: 72%; 
+  width: 110px; 
+  height: 110px;
+ animation-duration: 24s; 
+ animation-delay: 2s; 
+}.bubble:nth-child(6) { 
+  left: 84%; 
+  width: 60px; 
+  height: 60px; 
+  animation-duration: 16s; 
+  animation-delay: 4s; 
+}.bubble:nth-child(7) { 
+  left: 12%; 
+  width: 50px; 
+  height: 50px; 
+  animation-duration: 26s; 
+  animation-delay: 6s; 
+}.bubble:nth-child(8) { 
+  left: 48%; 
+  width: 40px; 
+  height: 40px; 
+  animation-duration: 14s; 
+  animation-delay: 7s; 
+}.bubble:nth-child(9) { left: 92%; 
+  width: 100px; 
+  height: 100px; 
+  animation-duration: 30s; 
+  animation-delay: 5s; 
+}
+
+/* bubble rise animation */
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-45vh) translateX(10px) scale(1.05);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-10px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* --- profile preview helpers --- */
+#previewPic {
+  display: none;
+}
+
+/* hide default file input text */
+input[type="file"]::-webkit-file-upload-button {
+  visibility: hidden;
+}
+
+/* small responsiveness improvements for the card look */
+@media (max-width: 640px) {
+  .bubbles { display: none; } /* optional: hide on tiny screens */
+}
+.btn-logout {
+  background-color: crimson;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-logout:hover {
+  background-color: darkred;
+}
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f8f8f8;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-pic {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #ddd;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.btn-logout {
+  background-color: crimson;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-logout:hover {
+  background-color: darkred;
+}
+
+/* footer */
+
+.footer{
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  padding: 0.5em 0;
+  background: #4b0000c5;
+  color: #ffffff2a;
+  border-radius: 0;
+  z-index: 50;
+}

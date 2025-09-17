@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EICT Result Portal - Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="relative min-h-screen overflow-y-auto" style="background-color:#800020;">
+
+  <div class="absolute inset-0 -z-10">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <div class="flex justify-center py-10">
+    <div class="bg-white shadow-lg rounded-lg w-full max-w-md p-8 relative z-10">
+
+      <div class="flex justify-center mb-4">
+        <img src="EICT-Logob2-1024x1023.png" alt="School Logo" class="h-16 w-16 object-contain">
+      </div>
+
+      <h2 class="text-center text-2xl font-bold text-gray-700 mb-6">EICT RESULT PORTAL</h2>
+
+      <div class="flex gap-4 mb-6">
+        <button type="button" class="w-1/2 py-2 border rounded bg-blue-500 text-white" id="studentBtn">Student</button>
+        <button type="button" class="w-1/2 py-2 border rounded hover:bg-green-500 hover:text-white" id="teacherBtn">Teacher</button>
+      </div>
+
+      <form id="signupForm" class="space-y-4">
+        <div class="flex flex-col items-center gap-2">
+          <label for="profilePic" class="text-sm text-gray-600">Upload Profile Picture</label>
+          <input type="file" id="profilePic" accept="image/*" class="hidden" onchange="previewImage(event)">
+          <label for="profilePic" class="cursor-pointer bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">Choose File</label>
+          <img id="preview" class="w-20 h-20 rounded-full object-cover border mt-2 hidden" />
+        </div>
+
+        <div class="flex gap-4">
+          <input type="text" id="firstName" placeholder="First Name" class="w-1/2 p-2 border rounded focus:ring-2 focus:ring-blue-400" required />
+          <input type="text" id="lastName" placeholder="Last Name" class="w-1/2 p-2 border rounded focus:ring-2 focus:ring-blue-400" required />
+        </div>
+
+        <div class="flex">
+          <select id="countryCode" class="border rounded-l p-2 bg-gray-100">
+            <option value="+234">+234</option>
+            <option value="+233">+233</option>
+            <option value="+220">+220</option>
+            <option value="+231">+231</option>
+            <option value="+245">+245</option>
+            <option value="+223">+223</option>
+            <option value="+224">+224</option>
+          </select>
+          <input type="tel" id="phone" placeholder="0912 345 6780" class="w-full p-2 border rounded-r focus:ring-2 focus:ring-blue-400" required />
+        </div>
+
+        <div id="studentFields">
+          <input type="text" id="regNo" placeholder="Registration Number (eg. EICT/DT/222/000)" class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400" />
+        </div>
+
+        <div id="teacherFields" class="hidden">
+          <input type="email" id="teacherId" placeholder="Email (e.g ecwa@gmail.com)" class="w-full p-2 border rounded focus:ring-2 focus:ring-green-400" />
+        </div>
+
+        <div class="flex gap-4">
+          <input type="password" id="password" placeholder="Password" class="w-1/2 p-2 border rounded focus:ring-2 focus:ring-blue-400" required />
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" class="w-1/2 p-2 border rounded focus:ring-2 focus:ring-blue-400" required />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="remember" class="w-4 h-4">
+          <label for="remember" class="text-sm text-gray-600">Remember Me and Enable Biometric Logins</label>
+        </div>
+
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">SIGN UP</button>
+      </form>
+
+      <p class="text-center text-sm text-gray-600 mt-4">
+        Already created an account? 
+        <a href="login.html" class="text-blue-600 font-medium">LOG IN</a>
+      </p>
+    </div>
+  </div>
+  
+  <footer style="position:relative; left:0; bottom:0; width:100%; text-align:center; padding:0.5em 0; background:#4b000034; color:#ffffff2a; border-radius:0; z-index:50;">
+    &copy; EICT IT Students 2025
+  </footer>
+
+  <script src="app.js"></script>
+
+  <script>
+const studentBtn = document.getElementById("studentBtn");
+const teacherBtn = document.getElementById("teacherBtn");
+const studentFields = document.getElementById("studentFields");
+const teacherFields = document.getElementById("teacherFields");
+const signupForm = document.getElementById("signupForm");
+
+
+let selectedRole = "student"; 
+
+studentBtn.addEventListener("click", () => {
+  selectedRole = "student";
+  studentFields.classList.remove("hidden");
+  teacherFields.classList.add("hidden");
+  
+  studentBtn.classList.add("bg-blue-500", "text-white");
+  studentBtn.classList.remove("hover:bg-green-500", "hover:text-white");
+  
+  teacherBtn.classList.remove("bg-blue-500", "text-white");
+  teacherBtn.classList.add("hover:bg-green-500", "hover:text-white");
+});
+
+teacherBtn.addEventListener("click", () => {
+  selectedRole = "teacher";
+  teacherFields.classList.remove("hidden");
+  studentFields.classList.add("hidden");
+  
+  teacherBtn.classList.add("bg-blue-500", "text-white");
+  teacherBtn.classList.remove("hover:bg-green-500", "hover:text-white");
+  
+  studentBtn.classList.remove("bg-blue-500", "text-white");
+  studentBtn.classList.add("hover:bg-green-500", "hover:text-white");
+});
+
+signupForm.addEventListener("submit", (e) => {
+  e.preventDefault(); 
+
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  if (password !== confirmPassword) {
+    alert("Passwords do not match!");
+    return;
+  }
+
+  if (selectedRole === "student") {
+    window.location.href = "student-dashboard.html";
+  } else if (selectedRole === "teacher") {
+    window.location.href = "teacher-dashboard.html";
+  }
+});
+
+  </script>
+
+
+</body>
+</html>

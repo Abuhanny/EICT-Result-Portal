@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <header class="bg-[#800020] text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-2">
+      <img src="EICT-Logob2-1024x1023.png" alt="School Logo" class="h-12 w-12 object-contain">
+      <h1 class="text-lg font-bold">EICT - Teacher Dashboard</h1>
+    </div>
+   <form action="login.html" method="get" class="mt-6">
+  <button type="submit" class="w-24 bg-red-500 hover:bg-red-600 py-2 rounded font-bold">
+    Logout
+  </button>
+</form>
+
+  </header>
+
+  <main class="p-6 space-y-6">
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-bold mb-2">My Profile</h2>
+      <div class="profile-section">
+  <img src="assets/teacher-profile.jpg" alt="Teacher Profile" class="profile-pic">
+  <div class="profile-info">
+      <p><strong>Name:</strong> <span id="teacherName"></span></p>
+      <p><strong>Email:</strong> <span id="teacherId"></span></p>
+    </section>
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-bold mb-2">Post Announcement</h2>
+      <form id="announcementForm" class="flex gap-2">
+        <input type="text" id="announcementInput" placeholder="Enter announcement..." class="flex-1 p-2 border rounded">
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Post</button>
+      </form>
+    </section>
+
+<section class="bg-white p-4 rounded shadow">
+  <h2 class="text-xl font-bold mb-2">Input Results</h2>
+  <form id="resultForm" class="space-y-2">
+    <select id="studentSelect" class="w-full p-2 border rounded" required>
+      <option value="" disabled selected>Select Student</option>
+    </select>
+    <input type="text" id="courseInput" placeholder="Course Name" class="w-full p-2 border rounded" required>
+    <input type="text" id="gradeInput" placeholder="Grade (e.g., A, B, C)" class="w-full p-2 border rounded" required>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Add Result</button>
+  </form>
+</section>
+  </main>
+
+  <footer style="position:relative; left:0; bottom:0; width:100%; text-align:center; padding:0.5em 0; background:#4b0000c5; color:#ffffff2a; border-radius:0; z-index:50;">
+    &copy; EICT IT Students 2025
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

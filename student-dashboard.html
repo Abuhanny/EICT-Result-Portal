@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <header class="bg-[#800020] text-white p-4 flex justify-between items-center shadow">
+    <div class="flex items-center gap-2">
+      <img src="EICT-Logob2-1024x1023.png" alt="School Logo" class="h-12 w-12 object-contain">
+      <h1 class="text-lg font-bold">EICT - Student Dashboard</h1>
+    </div>
+  <form action="login.html" method="get" class="mt-6">
+  <button type="submit" class="w-24 bg-red-500 hover:bg-red-600 py-2 rounded font-bold">
+    Logout
+  </button>
+</form>
+
+  </header>
+
+  <main class="p-6 space-y-6">
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-bold mb-2">My Profile</h2>
+      <div class="profile-section">
+  <img src="assets/student-profile.jpg" alt="Student Profile" class="profile-pic">
+  <div class="profile-info">
+      <p><strong>Name:</strong> <span id="studentName"></span></p>
+      <p><strong>Registration No:</strong> <span id="studentRegNo"></span></p>
+    </section>
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-bold mb-2">Announcements</h2>
+      <ul id="announcementsList" class="space-y-2 text-gray-700"></ul>
+    </section>
+
+
+    <section class="bg-white p-4 rounded shadow">
+      <h2 class="text-xl font-bold mb-2">My Results</h2>
+      <table class="w-full text-left border">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-2 border">Course</th>
+            <th class="p-2 border">Grade</th>
+          </tr>
+        </thead>
+        <tbody id="resultsTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; EICT IT Students 2025
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
