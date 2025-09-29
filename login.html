@@ -32,32 +32,6 @@
       <button type="button" id="studentLoginBtn" class="w-1/2 py-2 border rounded bg-blue-500 text-white" aria-pressed="true">Student</button>
       <button type="button" id="teacherLoginBtn" class="w-1/2 py-2 border rounded bg-gray-100 text-gray-600" aria-pressed="false">Teacher</button>
     </div>
-    <form id="studentLoginForm" class="space-y-4" autocomplete="on">
-  <input type="text" placeholder="Registration Number" class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400" required>
-  <input type="password" placeholder="Password" class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400" required>
-
-  <div style="text-align: right; margin-top: -8px;">
-    <button type="button" onclick="window.location.href='forgot-password.html'"
-      style="background: transparent; border: none; color: #1d4ed8; font-size: 0.875rem; cursor: pointer;">
-      Forgot Password?
-    </button>
-  </div>
-
-  <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Login as Student</button>
-</form>
-
-<form id="teacherLoginForm" class="space-y-4 hidden" autocomplete="on">
-  <input type="email" placeholder="Email" class="w-full p-2 border rounded focus:ring-2 focus:ring-green-400" required>
-  <input type="password" placeholder="Password" class="w-full p-2 border rounded focus:ring-2 focus:ring-green-400" required>
-  <div style="text-align: right; margin-top: -8px;">
-    <button type="button" onclick="window.location.href='forgot-password.html'"
-      style="background: transparent; border: none; color: #16a34a; font-size: 0.875rem; cursor: pointer;">
-      Forgot Password?
-    </button>
-  </div>
-
-  <button type="submit" class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">Login as Teacher</button>
-</form>
 
     <form id="studentLoginForm" class="space-y-4" autocomplete="on">
       <input type="text" placeholder="Registration Number" class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400" required>
@@ -70,7 +44,13 @@
       <input type="password" placeholder="Password" class="w-full p-2 border rounded focus:ring-2 focus:ring-green-400" required>
       <button type="submit" class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">Login as Teacher</button>
     </form>
-
+    
+  <div style="text-align: right; margin-top: -8px;">
+    <button type="button" onclick="window.location.href='forgot-password.html'"
+      style="background: transparent; border: none; color: #1d4ed8; font-size: 0.875rem; cursor: pointer;">
+      Forgot Password?
+    </button>
+  </div>
     <p class="text-center text-sm text-gray-600 mt-4">
       Don’t have an account? <a href="signup.html" class="text-blue-600 font-medium">Sign Up</a>
     </p>
@@ -151,4 +131,3 @@
 
   </body>
 </html>
-
